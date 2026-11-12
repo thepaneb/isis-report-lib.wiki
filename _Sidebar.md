@@ -1,0 +1,17 @@
+# Navigation
+
+- [[Home]]
+- [[Installation]]
+- [[Quickstart]]
+- [[Payload format|Payload-format]]
+- [[Report parameters|Report-parameters]]
+- [[Templates]]
+- [[Sections and charts|Sections-and-charts]]
+- [[Locales and formatting|Locales-and-formatting]]
+- [[Output formats|Output-formats]]
+- [[Data inputs|Data-inputs]]
+- [[CLI reference|CLI-reference]]
+- [[Python API|Python-API]]
+- [[.toon syntax|Toon-syntax]]
+- [[Examples]]
+- [[FAQ]]
