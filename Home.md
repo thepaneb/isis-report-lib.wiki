@@ -1,1 +1,27 @@
-Welcome to the isis-report-lib wiki!
+# isis-report-lib Wiki
+
+Python library for tabular PDF reports with hierarchical layouts (Jinja2 + Playwright), plus XLSX, CSV and HTML output.
+
+```bash
+pip install isis-report-lib
+playwright install chromium   # required for PDF output
+```
+
+```python
+from isis_report_lib import generate_pdf
+
+pdf = generate_pdf({
+    "meta": {"title": "Sales Order", "locale": "en-US"},
+    "layout": {
+        "company": {"label": "Company", "format_mask": "str", "alignment": "left"},
+        "orders": {
+            "order": {"label": "Code", "format_mask": "int", "alignment": "right"},
+            "total": {"label": "Total", "format_mask": "float", "alignment": "right", "aggregate": "sum"},
+        },
+    },
+    "data": [{"company": "ACME", "orders": [{"order": 750, "total": 4000}]}],
+})
+open("report.pdf", "wb").write(pdf)
+```
+
+Start with [[Installation]] then [[Quickstart]], or jump to a topic in the sidebar.
