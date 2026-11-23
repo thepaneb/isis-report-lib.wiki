@@ -25,3 +25,5 @@ open("report.pdf", "wb").write(pdf)
 ```
 
 Start with [[Installation]] then [[Quickstart]], or jump to a topic in the sidebar.
+
+> Full reference lives on the [docs site](https://thepaneb.github.io/isis-report-lib/) (searchable): [user guide](https://thepaneb.github.io/isis-report-lib/guide/), [standards](https://thepaneb.github.io/isis-report-lib/STANDARDS/), [security model](https://thepaneb.github.io/isis-report-lib/ASVS/) and [roadmap](https://thepaneb.github.io/isis-report-lib/ROADMAP/).
