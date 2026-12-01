@@ -11,6 +11,7 @@ A payload has three parts: `meta`, optional `layout`, and `data`.
 | `mode` | no | `"exact"` (default) or `"gray"` print color adjust |
 | `company` | no | Company name |
 | `locale` | no | BCP 47 locale for numbers/dates/currency/footer (default `"pt-BR"`) |
+| `direction` | no | `"ltr"` (default) or `"rtl"`; sets the document direction and logical alignment |
 | `currency` | no | ISO code overriding the locale's default currency |
 | `accent_color` | no | Rebrands the header (CSS `--brand-color`), e.g. `"#1B7A3D"` |
 | `logo` | no | Data-URI image in the header; when set, the header text uses `company` |

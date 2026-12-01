@@ -2,6 +2,10 @@
 
 `meta.locale` (default `"pt-BR"`, accepts `pt-BR`/`pt_BR`) drives all masks via Babel/CLDR. `meta.currency` overrides the ISO code (default: the locale's territory currency).
 
+For right-to-left documents set `meta.direction: "rtl"`: the bundled templates
+emit `<html dir="rtl">` and use logical `start`/`end` alignment for tables,
+crosstabs and images. The default is `"ltr"`.
+
 | Mask | pt-BR | en-US |
 |---|---|---|
 | `int` | `1.234` | `1,234` |
