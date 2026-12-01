@@ -45,7 +45,8 @@ Signing: `generate_hmac_key()` / `generate_ed25519_keypair()` create keys;
 returns a `SignatureInfo` and never raises for a malformed envelope. Keys are
 at least 32 bytes (`HMAC_MIN_KEY_BYTES`).
 
-Conventions: every public feature has an `async a...` version and a sync
-wrapper; sync PDF calls open/close the browser per call, async calls reuse the
-pool. Subclass `TabularReportService` (or `BaseReportService`) to customize the
+Conventions: pipeline and render features expose an `async a...` version plus a
+sync wrapper; CPU-only helpers (formatting, signing) are sync. Sync PDF calls
+open/close the browser per call, async calls reuse the pool. Subclass
+`TabularReportService` (or `BaseReportService`) to customize the
 Fetch -> Process -> HTML -> PDF pipeline.
