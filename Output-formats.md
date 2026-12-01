@@ -19,6 +19,13 @@ generate_pdf(payload, pdf_options={
 
 The sync API opens/closes the browser per call; the async API reuses a shared pool.
 
+An experimental no-browser backend is available with the `[weasyprint]` extra:
+`pdf_options={"backend": "weasyprint"}` or `ISIS_REPORT_PDF_BACKEND=weasyprint`.
+It supports `format`, `landscape`, `margin` and `width`/`height`; it rejects
+`tagged`, `outline`, `page_ranges`, `scale`, `timeout`, header/footer
+templates, `debug_dir` and `allowed_hosts`, and blocks external URLs (data URIs
+only). Chromium remains the default.
+
 ## XLSX — `generate_xlsx` / `agenerate_xlsx`
 
 Needs `pip install isis-report-lib[xlsx]`. One sheet per detail table (context columns repeated, analyzable), native Excel numbers with formats, bold total rows, repeated header rows on print, frozen panes, autofilters, and a `Summary` sheet.

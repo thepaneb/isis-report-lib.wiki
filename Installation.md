@@ -19,6 +19,7 @@ Other optional extras:
 pip install "isis-report-lib[xlsx]"     # Excel export (openpyxl)
 pip install "isis-report-lib[pandas]"   # DataFrame input
 pip install "isis-report-lib[polars]"   # Polars DataFrame input
+pip install "isis-report-lib[weasyprint]"  # experimental no-browser PDF (GTK/Pango)
 ```
 
 > After upgrading `playwright`, reinstall the browser (`playwright install chromium`):
