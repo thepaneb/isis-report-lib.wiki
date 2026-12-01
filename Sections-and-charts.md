@@ -10,12 +10,14 @@ payload = {
         {"type": "table", "title": "Sales", "layout": {...}, "data": [...]},
         {"type": "kpi", "title": "Totals", "items": [{"label": "Orders", "value": 42, "format_mask": "int"}]},
         {"type": "chart", "title": "Trend", "chart": {"kind": "bar", "labels": ["Jan", "Feb"], "values": [10, 20]}},
+        {"type": "image", "src": "data:image/png;base64,...", "alt": "Signature", "width": 180},
+        {"type": "toc", "title": "Contents"},
     ],
 }
 generate_pdf(payload)   # sections.jinja is picked automatically
 ```
 
-Section types: `table` (full tabular engine: layout + data + aggregates + summary), `text` (`paragraphs` or single `body`), `kpi` (`items` with `label`/`value`/`format_mask`), `chart` (see below).
+Section types: `table` (full tabular engine: layout + data + aggregates + summary), `text` (`paragraphs` or single `body`), `kpi` (`items` with `label`/`value`/`format_mask`), `chart` (see below), `image` (data-URI `src` plus `alt`/`width`/`align`/`caption`), `crosstab` (`rows`, `columns`, `measure`, `function`) and `toc` (linked contents from titled sections).
 
 ## Charts (no dependencies)
 

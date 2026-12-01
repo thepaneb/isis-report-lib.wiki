@@ -1,20 +1,23 @@
 # Installation
 
+Base package (HTML, CSV and text; no browser):
+
 ```bash
 pip install isis-report-lib
 ```
 
-Optional extras:
+PDF needs the `[pdf]` extra and a Chromium download:
+
+```bash
+pip install "isis-report-lib[pdf]"
+playwright install chromium
+```
+
+Other optional extras:
 
 ```bash
 pip install "isis-report-lib[xlsx]"     # Excel export (openpyxl)
 pip install "isis-report-lib[pandas]"   # DataFrame input
-```
-
-For PDF output, install the browser once:
-
-```bash
-playwright install chromium
 ```
 
 > After upgrading `playwright`, reinstall the browser (`playwright install chromium`):

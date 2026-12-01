@@ -3,9 +3,12 @@
 Python library for tabular PDF reports with hierarchical layouts (Jinja2 + Playwright), plus XLSX, CSV and HTML output.
 
 ```bash
-pip install isis-report-lib
+pip install "isis-report-lib[pdf]"
 playwright install chromium   # required for PDF output
 ```
+
+HTML, CSV and text need only the base package; XLSX uses the `[xlsx]` extra
+(no browser). Requires Python 3.11+.
 
 ```python
 from isis_report_lib import generate_pdf

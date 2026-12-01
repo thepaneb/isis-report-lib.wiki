@@ -1,7 +1,19 @@
 # FAQ
 
-## `BrowserType.launch: Executable doesn't exist`
-Each Playwright version pins a Chromium build. Reinstall after upgrading: `playwright install chromium`.
+## `ModuleNotFoundError: playwright` or missing Chromium
+PDF requires the extra and the browser: `pip install "isis-report-lib[pdf]"` then
+`playwright install chromium`. HTML, CSV and text work with the base package.
+`BrowserType.launch: Executable doesn't exist` means Chromium is missing or was
+removed by a Playwright upgrade; reinstall it.
+
+## How do I debug a PDF that renders wrong?
+Pass `debug_dir="out/debug"` to the API (or `--debug-dir out/debug` to the CLI):
+it writes the rendered HTML, a PNG screenshot and a Playwright trace. It is
+opt-in and PDF-only.
+
+## Does it read JSONL?
+Yes: `from_jsonl("data.jsonl")` or `isis-report generate data.jsonl -o report.pdf`
+(also `--input-format jsonl`). One JSON object per line; blank lines are skipped.
 
 ## Tests hang / take forever in CI
 Fixed in v0.4.0+ (single session loop, no cross-loop browser close, `faulthandler` dumps). On old versions: `pytest -m "not browser"`.

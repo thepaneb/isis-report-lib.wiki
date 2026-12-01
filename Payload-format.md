@@ -13,6 +13,10 @@ A payload has three parts: `meta`, optional `layout`, and `data`.
 | `locale` | no | BCP 47 locale for numbers/dates/currency/footer (default `"pt-BR"`) |
 | `currency` | no | ISO code overriding the locale's default currency |
 | `accent_color` | no | Rebrands the header (CSS `--brand-color`), e.g. `"#1B7A3D"` |
+| `logo` | no | Data-URI image in the header; when set, the header text uses `company` |
+| `watermark` | no | String or `{text, opacity, color, angle, size}`, repeated on every page |
+| `empty_text` | no | Message rendered when the report/table has no rows |
+| `limits` | no | Payload-side caps; may only tighten the operator `limits` |
 | `printed_at` | no | Print timestamp (auto-filled as `YYYY-MM-DD HH:MM`) |
 | `page` | no | `{size: "A4", orientation: "portrait"\|"landscape", margins: {top, bottom, left, right}}` |
 

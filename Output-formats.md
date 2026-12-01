@@ -1,8 +1,9 @@
 # Output formats
 
-## PDF — `generate_pdf` / `agenerate_pdf`
+## PDF - `generate_pdf` / `agenerate_pdf`
 
-Needs Chromium (`playwright install chromium`; reinstall it after upgrading `playwright`).
+Needs the `[pdf]` extra (`pip install "isis-report-lib[pdf]"`) and Chromium
+(`playwright install chromium`; reinstall it after upgrading `playwright`).
 
 ```python
 generate_pdf(payload, pdf_options={
@@ -26,9 +27,17 @@ Needs `pip install isis-report-lib[xlsx]`. One sheet per detail table (context c
 
 Locale-formatted values, `# table:` / `# summary` sections. Options: `delimiter=";"`, `bom=True` (UTF-8 BOM for Excel). CLI: `--delimiter`, `--bom`.
 
-## HTML — `render_html` / `arender_html`
+## HTML - `render_html` / `arender_html`
 
-Intermediate output, no browser needed. Useful for preview, debugging and email pipelines.
+Intermediate output, no browser needed. Useful for preview, debugging and email
+pipelines. `inline_css=True` inlines CSS for email clients.
+
+## Text - `render_text` / `arender_text`
+
+Visible-only, sanitized plain text wrapped in `REPORT DATA` delimiters, for
+LLM/RAG input. `render_text_from_toon` and `arender_text_from_toon` accept
+`.toon`; no browser is needed. Hidden fields, `visible_when` columns and
+conditional sections stay out, matching the document.
 
 ## CLI one-liner
 

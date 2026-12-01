@@ -1,5 +1,15 @@
 # Quickstart
 
+For PDF, install the extra and the browser first:
+
+```bash
+pip install "isis-report-lib[pdf]"
+playwright install chromium
+```
+
+HTML, CSV and text need only the base package; XLSX uses the `[xlsx]` extra and
+does not need a browser.
+
 ## From a dict (sync)
 
 ```python
