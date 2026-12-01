@@ -18,7 +18,7 @@ from isis_report_lib import (
     convert_layout, convert_data, build_report, infer_layout,
     is_template_format, template_header_layout,
     # Inputs + schema
-    from_dataframe, from_csv, from_json, from_jsonl, payload_schema,
+    from_dataframe, from_csv, from_json, from_jsonl, from_polars, payload_schema,
     # Signing
     generate_hmac_key, generate_ed25519_keypair, sign_pdf, verify_pdf,
     SignatureInfo, HMAC_MIN_KEY_BYTES,
