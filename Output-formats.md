@@ -37,11 +37,12 @@ pipelines. `inline_css=True` inlines CSS for email clients.
 Visible-only, sanitized plain text wrapped in `REPORT DATA` delimiters, for
 LLM/RAG input. `render_text_from_toon` and `arender_text_from_toon` accept
 `.toon`; no browser is needed. Hidden fields, `visible_when` columns and
-conditional sections stay out, matching the document.
+conditional sections stay out, matching the document. The CLI exposes it with
+`--format text` or a `.txt` output (on `generate` or `render`).
 
 ## CLI one-liner
 
 ```bash
-isis-report generate input.toon -o report.pdf   # or .xlsx .csv .html
-isis-report generate input.toon --format xlsx    # explicit
+isis-report generate input.toon -o report.pdf   # or .xlsx .csv .html .txt
+isis-report generate input.toon --format text    # explicit
 ```
