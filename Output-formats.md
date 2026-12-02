@@ -21,12 +21,13 @@ The sync API opens/closes the browser per call; the async API reuses a shared po
 
 An experimental no-browser backend is available with the `[weasyprint]` extra:
 `pdf_options={"backend": "weasyprint"}` or `ISIS_REPORT_PDF_BACKEND=weasyprint`.
-It supports `format`, `landscape`, `margin` and `width`/`height`; it rejects
-`tagged`, `outline`, `page_ranges`, `scale`, `timeout`, header/footer
-templates, `debug_dir` and `allowed_hosts`, and blocks external URLs (data URIs
-only). Chromium remains the default. Text and visual parity snapshots are in
-ADR-0001 (`scripts/compare_pdf_backends.py`, `compare_pdf_visuals.py`); the
-remaining gaps are the footer logo/date, chart scaling and outline/tagged PDF.
+It supports `format`, `landscape`, `margin`, `width`/`height`, `tagged`
+(WeasyPrint 66+) and `outline`; it rejects `page_ranges`, `scale`, `timeout`,
+header/footer templates, `debug_dir`, `allowed_hosts` and right-to-left
+documents, and blocks external URLs (data URIs only). Chromium remains the
+default. Text and visual parity snapshots are in ADR-0001
+(`scripts/compare_pdf_backends.py`, `compare_pdf_visuals.py`); the remaining
+gaps are the footer logo/date and chart scaling.
 
 ## XLSX — `generate_xlsx` / `agenerate_xlsx`
 
