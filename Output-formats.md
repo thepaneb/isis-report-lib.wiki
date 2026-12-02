@@ -26,8 +26,7 @@ It supports `format`, `landscape`, `margin` and `width`/`height`; it rejects
 templates, `debug_dir` and `allowed_hosts`, and blocks external URLs (data URIs
 only). Chromium remains the default. Text and visual parity snapshots are in
 ADR-0001 (`scripts/compare_pdf_backends.py`, `compare_pdf_visuals.py`); the
-remaining gaps are the footer logo/date, table borders, chart scaling and
-outline/tagged PDF.
+remaining gaps are the footer logo/date, chart scaling and outline/tagged PDF.
 
 ## XLSX — `generate_xlsx` / `agenerate_xlsx`
 
