@@ -27,7 +27,7 @@ header/footer templates, `debug_dir`, `allowed_hosts` and right-to-left
 documents, and blocks external URLs (data URIs only). Chromium remains the
 default. Text and visual parity snapshots are in ADR-0001
 (`scripts/compare_pdf_backends.py`, `compare_pdf_visuals.py`); the remaining
-gaps are the footer logo/date and chart scaling.
+gaps are the footer timestamp and a small cumulative vertical flow offset.
 
 ## XLSX — `generate_xlsx` / `agenerate_xlsx`
 
