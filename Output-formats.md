@@ -24,7 +24,9 @@ An experimental no-browser backend is available with the `[weasyprint]` extra:
 It supports `format`, `landscape`, `margin` and `width`/`height`; it rejects
 `tagged`, `outline`, `page_ranges`, `scale`, `timeout`, header/footer
 templates, `debug_dir` and `allowed_hosts`, and blocks external URLs (data URIs
-only). Chromium remains the default.
+only). Chromium remains the default. The initial text-level parity snapshot is
+in ADR-0001 (`scripts/compare_pdf_backends.py`); visual/pixel parity is still
+pending.
 
 ## XLSX — `generate_xlsx` / `agenerate_xlsx`
 
