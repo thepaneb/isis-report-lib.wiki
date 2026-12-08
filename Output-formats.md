@@ -14,7 +14,7 @@ generate_pdf(payload, pdf_options={
     "outline": True,                                  # clickable PDF outline
     "tagged": True,                                   # accessible tagged PDF
     "pdf_ua": True,                                   # PDF/UA markers (Chromium only)
-    "pdf_a": "3b",                                    # PDF/A-2b/3b + ICC output intent
+    "pdf_a": "4f",                                    # PDF/A-2b/3b/4f + ICC output intent
     "attachments": [{"name": "data.csv", "data": b"a,b\n"}],
     "encryption": {"user_password": "...", "owner_password": "...", "permissions": {"copy": False}},
     "metadata": {"keywords": "finance,q1"},           # Info overrides
@@ -24,9 +24,10 @@ generate_pdf(payload, pdf_options={
 
 `pdf_ua=True` writes Info/XMP, `/Lang`, `/MarkInfo`, `/ViewerPreferences` and
 `pdfuaid:part=1`, forces tagged output and disables the untagged header/footer.
-`pdf_a="2b"`/`"3b"` adds the sRGB ICC output intent and `pdfaid` XMP;
-`attachments` embeds files (PDF/A-3b allows, PDF/A-2b rejects). These are
-markers, not a certification; validate with veraPDF. `metadata` accepts `title`,
+`pdf_a="2b"`/`"3b"`/`"4f"` adds the sRGB ICC output intent and `pdfaid` XMP;
+`attachments` embeds files (PDF/A-3b allows, PDF/A-2b rejects, PDF/A-4f
+requires one and uses PDF 2.0). These are markers, not a certification;
+validate with veraPDF. `metadata` accepts `title`,
 `author`, `subject`, `keywords`, `language` and `creator`.
 `encryption={"user_password": ..., "owner_password": ..., "permissions": {...}}`
 uses AES-256; passwords come only from `pdf_options` and are never logged. Use
