@@ -13,9 +13,21 @@ generate_pdf(payload, pdf_options={
     "footer_template": "<div>...</div>",               # CLI: --footer-template FILE
     "outline": True,                                  # clickable PDF outline
     "tagged": True,                                   # accessible tagged PDF
+    "pdf_ua": True,                                   # PDF/UA markers (Chromium only)
+    "pdf_a": "3b",                                    # PDF/A-2b/3b + ICC output intent
+    "attachments": [{"name": "data.csv", "data": b"a,b\n"}],
+    "metadata": {"keywords": "finance,q1"},           # Info overrides
     "prefer_css_page_size": False,
 })
 ```
+
+`pdf_ua=True` writes Info/XMP, `/Lang`, `/MarkInfo`, `/ViewerPreferences` and
+`pdfuaid:part=1`, forces tagged output and disables the untagged header/footer.
+`pdf_a="2b"`/`"3b"` adds the sRGB ICC output intent and `pdfaid` XMP;
+`attachments` embeds files (PDF/A-3b allows, PDF/A-2b rejects). These are
+markers, not a certification; validate with veraPDF. `metadata` accepts `title`,
+`author`, `subject`, `keywords`, `language` and `creator`.
+`audit_pdf_fonts(pdf_bytes)` reports each font and whether it is embedded.
 
 The sync API opens/closes the browser per call; the async API reuses a shared pool.
 

@@ -4,6 +4,7 @@
 from isis_report_lib import (
     # PDF / HTML / text (browser only for PDF)
     generate_pdf, agenerate_pdf, generate_pdf_from_toon, agenerate_pdf_from_toon,
+    audit_pdf_fonts,
     render_html, arender_html, render_html_from_toon,
     render_text, arender_text, render_text_from_toon, arender_text_from_toon,
     # XLSX / CSV (no browser)
