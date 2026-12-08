@@ -16,6 +16,7 @@ generate_pdf(payload, pdf_options={
     "pdf_ua": True,                                   # PDF/UA markers (Chromium only)
     "pdf_a": "3b",                                    # PDF/A-2b/3b + ICC output intent
     "attachments": [{"name": "data.csv", "data": b"a,b\n"}],
+    "encryption": {"user_password": "...", "owner_password": "...", "permissions": {"copy": False}},
     "metadata": {"keywords": "finance,q1"},           # Info overrides
     "prefer_css_page_size": False,
 })
@@ -27,6 +28,10 @@ generate_pdf(payload, pdf_options={
 `attachments` embeds files (PDF/A-3b allows, PDF/A-2b rejects). These are
 markers, not a certification; validate with veraPDF. `metadata` accepts `title`,
 `author`, `subject`, `keywords`, `language` and `creator`.
+`encryption={"user_password": ..., "owner_password": ..., "permissions": {...}}`
+uses AES-256; passwords come only from `pdf_options` and are never logged. Use
+a distinct `owner_password` when permissions matter. It cannot be combined with
+PDF/A or PDF/UA; sign after generating the encrypted bytes.
 `audit_pdf_fonts(pdf_bytes)` reports each font and whether it is embedded.
 
 The sync API opens/closes the browser per call; the async API reuses a shared pool.
