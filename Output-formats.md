@@ -14,7 +14,7 @@ generate_pdf(payload, pdf_options={
     "outline": True,                                  # clickable PDF outline
     "tagged": True,                                   # accessible tagged PDF
     "pdf_ua": True,                                   # PDF/UA markers (Chromium only)
-    "pdf_a": "4f",                                    # PDF/A-2b/3b/4f + ICC output intent
+    "pdf_a": "4f",                                    # PDF/A-2b/3b/4/4e/4f + ICC output intent
     "attachments": [{"name": "data.csv", "data": b"a,b\n"}],
     "encryption": {"user_password": "...", "owner_password": "...", "permissions": {"copy": False}},
     "metadata": {"keywords": "finance,q1"},           # Info overrides
@@ -24,11 +24,12 @@ generate_pdf(payload, pdf_options={
 
 `pdf_ua=True` writes Info/XMP, `/Lang`, `/MarkInfo`, `/ViewerPreferences` and
 `pdfuaid:part=1`, forces tagged output and disables the untagged header/footer.
-`pdf_a="2b"`/`"3b"`/`"4f"` adds the sRGB ICC output intent and `pdfaid` XMP;
-`attachments` embeds files (PDF/A-3b allows, PDF/A-2b rejects, PDF/A-4f
-requires one and uses PDF 2.0). These are markers, not a certification;
-validate with veraPDF. `metadata` accepts `title`,
-`author`, `subject`, `keywords`, `language` and `creator`.
+`pdf_a="2b"`/`"3b"`/`"4"`/`"4e"`/`"4f"` adds the sRGB ICC output intent and
+`pdfaid` XMP; `attachments` embeds files (PDF/A-3b and 4e allow, PDF/A-2b
+rejects, PDF/A-4f requires one; PDF/A-4 base rejects arbitrary embedded files).
+All PDF/A-4 variants use PDF 2.0 and omit the Info dictionary. These are
+markers, not a certification; validate with veraPDF. `metadata` accepts
+`title`, `author`, `subject`, `keywords`, `language` and `creator`.
 `encryption={"user_password": ..., "owner_password": ..., "permissions": {...}}`
 uses AES-256; passwords come only from `pdf_options` and are never logged. Use
 a distinct `owner_password` when permissions matter. It cannot be combined with
