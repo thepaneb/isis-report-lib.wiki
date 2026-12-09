@@ -35,6 +35,10 @@ uses AES-256; passwords come only from `pdf_options` and are never logged. Use
 a distinct `owner_password` when permissions matter. It cannot be combined with
 PDF/A or PDF/UA; sign after generating the encrypted bytes.
 `audit_pdf_fonts(pdf_bytes)` reports each font and whether it is embedded.
+Encrypted PDFs are read with `decrypt_pdf(pdf_bytes, password)` (returns an
+unprotected copy) or `audit_pdf_fonts(pdf_bytes, password=...)`; a wrong or
+missing password raises a generic `ValueError` that never echoes it.
+`verify_pdf` needs no password because the seal is appended in clear text.
 
 The sync API opens/closes the browser per call; the async API reuses a shared pool.
 
