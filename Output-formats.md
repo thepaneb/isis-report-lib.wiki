@@ -14,6 +14,7 @@ generate_pdf(payload, pdf_options={
     "outline": True,                                  # clickable PDF outline
     "tagged": True,                                   # accessible tagged PDF
     "pdf_ua": True,                                   # PDF/UA markers (Chromium only)
+    "pdf_ua2": True,                                  # PDF/UA-2 repairs (PDF 2.0)
     "pdf_a": "4f",                                    # PDF/A-2b/3b/4/4e/4f + ICC output intent
     "attachments": [{"name": "data.csv", "data": b"a,b\n"}],
     "encryption": {"user_password": "...", "owner_password": "...", "permissions": {"copy": False}},
@@ -24,6 +25,9 @@ generate_pdf(payload, pdf_options={
 
 `pdf_ua=True` writes Info/XMP, `/Lang`, `/MarkInfo`, `/ViewerPreferences` and
 `pdfuaid:part=1`, forces tagged output and disables the untagged header/footer.
+`pdf_ua2=True` writes `pdfuaid:part=2`/`rev=2024` on PDF 2.0 and repairs the
+structure tree (namespace, content items, table rows, `/Alt`, structure
+destinations); it combines with PDF/A-4.
 `pdf_a="2b"`/`"3b"`/`"4"`/`"4e"`/`"4f"` adds the sRGB ICC output intent and
 `pdfaid` XMP; `attachments` embeds files (PDF/A-3b and 4e allow, PDF/A-2b
 rejects, PDF/A-4f requires one; PDF/A-4 base rejects arbitrary embedded files).
