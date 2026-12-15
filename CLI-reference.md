@@ -34,7 +34,7 @@ isis-report inspect INPUT [--password-env VAR] [--json]
 - `render`: HTML to stdout (or `-o`); with `--format text` or a `.txt` output it returns the visible-only plain-text export. No browser needed.
 - `schema`: prints the payload JSON Schema (editors, validation).
 - `keygen` / `sign` / `verify`: HMAC or Ed25519 signing; `verify` exits `0` only for a valid seal and accepts repeated `--key-file` for rotation. See [[Python API|Python-API]] for the library calls.
-- `inspect`: prints the PDF version, page count, encryption state and embedded files; `--extract NAME -o OUT` writes one attachment and `--password-env VAR` reads the password from the environment (never argv).
+- `inspect`: prints the PDF version, page count, encryption details (cipher, V/R, key length, metadata encryption, permissions) and embedded files; `--extract NAME -o OUT` writes one attachment and `--password-env VAR` reads the password from the environment (never argv).
 - Quotas: `--max-rows`/`--max-bytes` are operator caps (defaults: 1M records / 64 MiB); `--unlimited` opts out. Payload `meta.limits` may only tighten them.
 - `--allowed-hosts` (repeatable) allow-lists outbound http(s) at PDF render time; the default denies all network. Never comes from the payload.
 - `--debug-dir` (PDF only) writes the rendered HTML, a PNG screenshot and a Playwright trace for troubleshooting.
