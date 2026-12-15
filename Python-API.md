@@ -25,6 +25,11 @@ from isis_report_lib import (
     SignatureInfo, HMAC_MIN_KEY_BYTES,
     # Limits + pipeline extension point
     DEFAULT_LIMITS, BaseReportService, TabularReportService,
+    # Typed errors (all subclass ValueError)
+    ReportError, PayloadError, LayoutError, QuotaExceededError, FormattingError,
+    ExportError, PdfError, PdfOptionError, TemplateError, InputError, SignatureError,
+    # Typed PDF options
+    PdfOptions,
 )
 ```
 
