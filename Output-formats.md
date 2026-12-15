@@ -15,7 +15,7 @@ generate_pdf(payload, pdf_options={
     "tagged": True,                                   # accessible tagged PDF
     "pdf_ua": True,                                   # PDF/UA markers (Chromium only)
     "pdf_ua2": True,                                  # PDF/UA-2 repairs (PDF 2.0)
-    "pdf_a": "4f",                                    # PDF/A-1b/2b/3b/4/4e/4f + ICC output intent
+    "pdf_a": "4f",                                    # PDF/A-1a/1b/2a/2b/2u/3a/3b/3u/4/4e/4f + ICC output intent
     "attachments": [{"name": "data.csv", "data": b"a,b\n"}],
     "encryption": {"user_password": "...", "owner_password": "...", "permissions": {"copy": False}},
     "metadata": {"keywords": "finance,q1"},           # Info overrides
@@ -28,10 +28,10 @@ generate_pdf(payload, pdf_options={
 `pdf_ua2=True` writes `pdfuaid:part=2`/`rev=2024` on PDF 2.0 and repairs the
 structure tree (namespace, content items, table rows, `/Alt`, structure
 destinations); it combines with PDF/A-4.
-`pdf_a="1b"`/`"2b"`/`"3b"`/`"4"`/`"4e"`/`"4f"` adds the sRGB ICC output intent and
-`pdfaid` XMP; `attachments` embeds files (PDF/A-3b and 4e allow, PDF/A-1b and 2b
+`pdf_a="1a"`/`"1b"`/`"2a"`/`"2b"`/`"2u"`/`"3a"`/`"3b"`/`"3u"`/`"4"`/`"4e"`/`"4f"` adds the sRGB ICC output intent and
+`pdfaid` XMP; `attachments` embeds files (PDF/A-3 and 4e allow, PDF/A-1 and 2
 reject, PDF/A-4f requires one; PDF/A-4 base rejects arbitrary embedded files).
-PDF/A-1b is PDF 1.4 with CIDSet streams and no Info dictionary; all PDF/A-4
+PDF/A-1 is PDF 1.4 with CIDSet streams and no Info dictionary; all PDF/A-4
 variants use PDF 2.0 and omit the Info dictionary. These are
 markers, not a certification; validate with veraPDF. `metadata` accepts
 `title`, `author`, `subject`, `keywords`, `language` and `creator`.
